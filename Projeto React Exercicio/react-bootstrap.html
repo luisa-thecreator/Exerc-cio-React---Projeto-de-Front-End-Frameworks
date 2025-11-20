@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site React</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Componente Navbar
+        function Navbar() {
+            return (
+                <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+                    <div className="container-fluid">
+                        <a className="navbar-brand" href="#">Meu Site React</a>
+                    </div>
+                </nav>
+            );
+        }
+
+        // Componente CardConteudo
+        function CardConteudo() {
+            const handleSaibaMais = () => {
+                alert('Bem-vindo ao Meu Site React! Este é um projeto desenvolvido com React e Bootstrap para demonstrar componentes básicos e estilização.');
+            };
+
+            return (
+                <div className="card">
+                    <img src="https://i.pinimg.com/736x/de/76/b0/de76b0755e6714daa80a3e0527937b2b.jpg" className="card-img-top" alt="Imagem de exemplo" />
+                    <div className="card-body">
+                        <h5 className="card-title">Luísa Accioly</h5>
+                        <p className="card-text">
+                            <strong>Instituição:</strong> UNINASSAU<br/>
+                            <strong>Curso:</strong> Ciência da Computação<br/>
+                            <strong>Disciplina:</strong> Front-end Frameworks<br/>
+                            <strong>Professor:</strong> João Ferreira<br/>
+                            <strong>Aluna:</strong> Luísa Accioly de Amorim Magalhães<br/>
+                            <strong>Matrícula:</strong> 01741865<br/>
+                            <strong>Turma:</strong> 4MB
+                        </p>
+                        <ol>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>JavaScript (JS)</li>
+                            <li>SQL</li>
+                            <li>TypeScript (TS)</li>
+                        </ol>
+                        <button className="btn btn-primary mt-3" onClick={handleSaibaMais}>
+                            Saiba mais
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        // Componente Rodape
+        function Rodape() {
+            return (
+                <footer className="bg-dark text-white text-center p-3 mt-5">
+                    © 2025 Meu Site React — Todos os direitos reservados.
+                </footer>
+            );
+        }
+
+        // Componente principal App
+        function App() {
+            return (
+                <div>
+                    <Navbar />
+                    <div className="container my-5">
+                        <CardConteudo />
+                    </div>
+                    <Rodape />
+                </div>
+            );
+        }
+
+        // Renderizar o componente principal
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
